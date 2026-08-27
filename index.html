@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogos Zerados em 2026 — Ranking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient background glows -->
+  <div class="bg-glow bg-glow--purple"></div>
+  <div class="bg-glow bg-glow--blue"></div>
+  <div class="bg-glow bg-glow--gold"></div>
+  <div class="bg-vignette"></div>
+
+  <div class="page">
+
+    <!-- ===================== HEADER ===================== -->
+    <header class="header reveal">
+      <div class="header__inner">
+        <span class="header__trophy header__trophy--left">🏆</span>
+        <div class="header__text">
+          <h1 class="header__title">Jogos Zerados <span class="header__year">em 2026</span></h1>
+          <p class="header__subtitle">
+            <span class="stars">★ ★ ★</span> Ranking Atualizado <span class="stars">★ ★ ★</span>
+          </p>
+        </div>
+        <span class="header__trophy header__trophy--right">🏆</span>
+      </div>
+    </header>
+
+    <!-- ===================== STATS BAR ===================== -->
+    <section class="statsbar reveal" aria-label="Estatísticas gerais">
+      <div class="stat">
+        <span class="stat__icon">🎮</span>
+        <span class="stat__value">54</span>
+        <span class="stat__label">Jogos Zerados</span>
+      </div>
+      <div class="stat">
+        <span class="stat__icon">⭐</span>
+        <span class="stat__value">77,4 <small>/ 100</small></span>
+        <span class="stat__label">Média Geral</span>
+      </div>
+      <div class="stat">
+        <span class="stat__icon">📈</span>
+        <span class="stat__value">92</span>
+        <span class="stat__label">Maior Nota</span>
+      </div>
+      <div class="stat">
+        <span class="stat__icon">📅</span>
+        <span class="stat__value">2026</span>
+        <span class="stat__label">Ano</span>
+      </div>
+    </section>
+
+    <!-- ===================== BODY LAYOUT ===================== -->
+    <div class="layout">
+
+      <!-- Main content: tier sections with their own rating badges (rendered by JS) -->
+      <main class="main" id="sections"></main>
+
+      <!-- Right sidebar -->
+      <aside class="sidebar">
+
+        <section class="panel reveal">
+          <h3 class="panel__title">Estatísticas</h3>
+          <ul class="stats-list">
+            <li><span>Média Geral</span><strong>77,4</strong></li>
+            <li><span>Mediana</span><strong>77</strong></li>
+            <li><span>Maior Nota</span><strong>92</strong></li>
+            <li><span>Menor Nota</span><strong>30</strong></li>
+            <li><span>Jogos Avaliados</span><strong>54</strong></li>
+          </ul>
+        </section>
+
+        <section class="panel reveal">
+          <h3 class="panel__title">Distribuição das Notas</h3>
+          <div class="chart" id="chart"></div>
+        </section>
+
+        <section class="panel reveal">
+          <h3 class="panel__title">Top 5 Geral</h3>
+          <ol class="top5" id="top5"></ol>
+        </section>
+
+        <section class="panel panel--replay reveal">
+          <h3 class="panel__title"><span class="panel__icon">🔁</span> Replay Completo</h3>
+          <div class="replay">
+            <div class="replay__cover" id="replay-cover">AW2</div>
+            <div class="replay__meta">
+              <strong>Alan Wake 2</strong>
+              <span>Zerado Novamente em 2025</span>
+            </div>
+          </div>
+        </section>
+
+      </aside>
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="footer reveal">
+      <span class="footer__play">▶</span>
+      <p>Mais um ano épico de histórias, desafios e emoções! Que venham os próximos jogos!</p>
+    </footer>
+
+  </div>
+
+  <!-- ===================== MODAL DE COOKIES ===================== -->
+  <div class="modal-backdrop" id="cookie-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-title">
+    <div class="modal">
+      <div class="modal__icon">🍪</div>
+      <h2 class="modal__title" id="cookie-title">Este site usa cookies</h2>
+      <p class="modal__text">
+        Usamos cookies para melhorar sua experiência, analisar o tráfego e
+        personalizar o conteúdo. Ao clicar em <strong>Aceitar</strong>, você
+        concorda com a nossa política de cookies.
+      </p>
+      <button class="modal__btn" id="accept-cookies" type="button">Aceitar</button>
+    </div>
+  </div>
+
+  <!-- ===================== VÍDEO (surpresa) ===================== -->
+  <div class="rr-overlay" id="rr-overlay" data-delay="10000">
+    <video id="rr-video" src="video.mp4" preload="auto" loop playsinline></video>
+  </div>
+
+  <script src="games.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
